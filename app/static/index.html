@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Smart To-Do List</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <div>
+        <h1>TaskFlow</h1>
+        <p class="subtitle">CSE 3206 Software Engineering Sessional</p>
+      </div>
+    </div>
+    <nav class="topbar-actions">
+      <a href="/docs" target="_blank" class="btn btn-outline" id="swagger-link">Swagger / OpenAPI</a>
+      <button type="button" class="btn btn-outline" id="export-json-btn">Export JSON</button>
+      <button type="button" class="btn btn-outline" id="export-csv-btn">Export CSV</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid" id="analytics-grid">
+      <div class="stat-card">
+        <span class="stat-label">Total Tasks</span>
+        <strong class="stat-value" id="stat-total">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Completed</span>
+        <strong class="stat-value accent-green" id="stat-completed">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Pending</span>
+        <strong class="stat-value accent-blue" id="stat-pending">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Completion Rate</span>
+        <strong class="stat-value" id="stat-rate">0%</strong>
+      </div>
+    </section>
+
+    <div class="layout-grid">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>New Category</h2>
+          <form id="category-form" class="stack-form">
+            <input type="text" id="category-name" placeholder="e.g. CSE 3206" required />
+            <div class="row-inline">
+              <label for="category-color">Color</label>
+              <input type="color" id="category-color" value="#4f46e5" />
+              <button type="submit" class="btn btn-primary" id="add-category-btn">Add</button>
+            </div>
+          </form>
+          <ul id="category-list" class="category-list"></ul>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Notifications</h2>
+            <span class="badge" id="notif-badge">0</span>
+          </div>
+          <ul id="notification-list" class="notification-list"></ul>
+        </section>
+      </aside>
+
+      <section class="main-panel">
+        <section class="panel">
+          <h2>Create Task</h2>
+          <form id="task-form" class="task-form">
+            <input type="text" id="task-title" placeholder="What needs to be done?" required />
+            <input type="text" id="task-description" placeholder="Optional details..." />
+            <div class="form-row">
+              <select id="task-priority" aria-label="Priority">
+                <option value="low">Low Priority</option>
+                <option value="medium" selected>Medium Priority</option>
+                <option value="high">High Priority</option>
+              </select>
+              <select id="task-type" aria-label="Task Type">
+                <option value="standard" selected>Standard</option>
+                <option value="urgent">Urgent (24h)</option>
+                <option value="recurring">Recurring</option>
+              </select>
+              <input type="number" id="task-recurrence" placeholder="Every N days" min="1" class="hidden" />
+              <select id="task-category" aria-label="Category">
+                <option value="">No Category</option>
+              </select>
+              <input type="date" id="task-due-date" aria-label="Due Date" />
+              <button type="submit" class="btn btn-primary" id="add-task-btn">Add Task</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="filter-bar">
+            <input type="search" id="filter-search" placeholder="Search tasks..." />
+            <select id="filter-status" aria-label="Filter Status">
+              <option value="">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+            <select id="filter-priority" aria-label="Filter Priority">
+              <option value="">All Priorities</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <select id="filter-sort" aria-label="Sort By">
+              <option value="">Default Order</option>
+              <option value="priority">Sort: Priority</option>
+              <option value="due_date">Sort: Due Date</option>
+            </select>
+          </div>
+
+          <ul id="task-list" class="task-list"></ul>
+          <p id="empty-state" class="empty-state hidden">No tasks match the current filter.</p>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

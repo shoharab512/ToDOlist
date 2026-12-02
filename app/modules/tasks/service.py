@@ -114,3 +114,9 @@ class TaskService:
 
     def delete_task(self, task_id: int) -> bool:
         return self.repository.delete(task_id)
+
+    def get_status_counts(self) -> dict[str, int]:
+        """Return counts grouped by task status for analytics dashboards."""
+        tasks = self.repository.list_all()
+        completed = sum(1 for t in tasks if t.completed_at is not None)
+        return {"total": len(tasks), "completed": completed, "pending": len(tasks) - completed}
