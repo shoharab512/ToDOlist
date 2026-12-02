@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="960" height="600" fill="#f8fafc"/>
+  <!-- Topbar -->
+  <rect x="0" y="0" width="960" height="64" fill="#ffffff" stroke="#e2e8f0"/>
+  <circle cx="36" cy="32" r="8" fill="#4f46e5"/>
+  <text x="54" y="30" font-size="18" font-weight="700" fill="#0f172a">TaskFlow</text>
+  <text x="54" y="47" font-size="11" fill="#64748b">CSE 3206 To-Do List Prototype Wireframe</text>
+  <rect x="615" y="18" width="120" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="630" y="36" font-size="11" fill="#0f172a">Swagger / OpenAPI</text>
+  <rect x="745" y="18" width="90" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="760" y="36" font-size="11" fill="#0f172a">Export JSON</text>
+  <rect x="845" y="18" width="90" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="861" y="36" font-size="11" fill="#0f172a">Export CSV</text>
+
+  <!-- Analytics Cards -->
+  <rect x="24" y="84" width="218" height="72" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="40" y="108" font-size="12" fill="#64748b">Total Tasks</text>
+  <text x="40" y="138" font-size="24" font-weight="700" fill="#0f172a">12</text>
+
+  <rect x="256" y="84" width="218" height="72" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="272" y="108" font-size="12" fill="#64748b">Completed</text>
+  <text x="272" y="138" font-size="24" font-weight="700" fill="#16a34a">8</text>
+
+  <rect x="488" y="84" width="218" height="72" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="504" y="108" font-size="12" fill="#64748b">Pending</text>
+  <text x="504" y="138" font-size="24" font-weight="700" fill="#4f46e5">4</text>
+
+  <rect x="720" y="84" width="216" height="72" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="736" y="108" font-size="12" fill="#64748b">Completion Rate</text>
+  <text x="736" y="138" font-size="24" font-weight="700" fill="#0f172a">66.7%</text>
+
+  <!-- Sidebar -->
+  <rect x="24" y="176" width="260" height="190" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="40" y="202" font-size="14" font-weight="700" fill="#0f172a">Categories</text>
+  <rect x="40" y="216" width="160" height="28" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="48" y="234" font-size="11" fill="#94a3b8">New category...</text>
+  <rect x="208" y="216" width="60" height="28" rx="5" fill="#4f46e5"/>
+  <text x="226" y="234" font-size="11" fill="#ffffff">Add</text>
+  <rect x="40" y="258" width="228" height="32" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+  <circle cx="56" cy="274" r="5" fill="#4f46e5"/>
+  <text x="70" y="278" font-size="12" fill="#0f172a">CSE 3206 Sessional</text>
+  <rect x="40" y="298" width="228" height="32" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+  <circle cx="56" cy="314" r="5" fill="#16a34a"/>
+  <text x="70" y="318" font-size="12" fill="#0f172a">Personal</text>
+
+  <rect x="24" y="382" width="260" height="194" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="40" y="408" font-size="14" font-weight="700" fill="#0f172a">Notifications (Observer)</text>
+  <rect x="40" y="424" width="228" height="44" rx="5" fill="#eef2ff"/>
+  <text x="50" y="443" font-size="11" fill="#0f172a">New task: Write UML diagram</text>
+  <text x="50" y="458" font-size="10" fill="#4f46e5">[in_app] unread</text>
+  <rect x="40" y="478" width="228" height="44" rx="5" fill="#f1f5f9"/>
+  <text x="50" y="497" font-size="11" fill="#334155">Completed: Setup SQLite DB</text>
+  <text x="50" y="512" font-size="10" fill="#64748b">[in_app] read</text>
+
+  <!-- Main Content -->
+  <rect x="304" y="176" width="632" height="130" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="322" y="202" font-size="14" font-weight="700" fill="#0f172a">Create Task (Factory Method)</text>
+  <rect x="322" y="216" width="596" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="332" y="235" font-size="12" fill="#94a3b8">What needs to be done?</text>
+  <rect x="322" y="258" width="110" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="332" y="277" font-size="11" fill="#0f172a">Priority: High</text>
+  <rect x="442" y="258" width="120" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="452" y="277" font-size="11" fill="#0f172a">Type: Standard</text>
+  <rect x="572" y="258" width="130" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="582" y="277" font-size="11" fill="#0f172a">Due: 2026-12-05</text>
+  <rect x="818" y="258" width="100" height="30" rx="5" fill="#4f46e5"/>
+  <text x="840" y="277" font-size="12" fill="#ffffff">Add Task</text>
+
+  <!-- Filter Bar + Task List -->
+  <rect x="304" y="324" width="632" height="252" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="322" y="342" width="240" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="332" y="361" font-size="11" fill="#94a3b8">Search tasks (Strategy)...</text>
+  <rect x="572" y="342" width="110" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="582" y="361" font-size="11" fill="#0f172a">Status: All</text>
+  <rect x="692" y="342" width="110" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="702" y="361" font-size="11" fill="#0f172a">Priority: All</text>
+  <rect x="812" y="342" width="106" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="822" y="361" font-size="11" fill="#0f172a">Sort: Due Date</text>
+
+  <rect x="322" y="390" width="596" height="72" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="336" y="414" font-size="13" font-weight="600" fill="#0f172a">Prepare UML Class Diagram</text>
+  <rect x="336" y="426" width="46" height="20" rx="10" fill="#fee2e2"/>
+  <text x="347" y="440" font-size="10" fill="#dc2626">high</text>
+  <rect x="390" y="426" width="62" height="20" rx="10" fill="#f1f5f9"/>
+  <text x="398" y="440" font-size="10" fill="#334155">standard</text>
+  <rect x="760" y="410" width="76" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="772" y="428" font-size="11" fill="#0f172a">Complete</text>
+  <rect x="844" y="410" width="62" height="28" rx="5" fill="#fee2e2"/>
+  <text x="857" y="428" font-size="11" fill="#dc2626">Delete</text>
+
+  <rect x="322" y="476" width="596" height="72" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="336" y="500" font-size="13" font-weight="600" fill="#64748b" text-decoration="line-through">Initialize SQLite Persistence</text>
+  <rect x="336" y="512" width="52" height="20" rx="10" fill="#dcfce7"/>
+  <text x="348" y="526" font-size="10" fill="#16a34a">low</text>
+  <rect x="760" y="496" width="76" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="776" y="514" font-size="11" fill="#0f172a">Reopen</text>
+  <rect x="844" y="496" width="62" height="28" rx="5" fill="#fee2e2"/>
+  <text x="857" y="514" font-size="11" fill="#dc2626">Delete</text>
+</svg>
