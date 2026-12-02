@@ -2,16 +2,32 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from app.modules.tasks.models import Priority, Task, utc_now_iso
 from app.modules.tasks.repository import TaskRepository
 from app.patterns.factory import TaskFactoryRegistry
+
+if TYPE_CHECKING:
+    from app.patterns.observer import TaskEventBus
 
 
 class TaskService:
     """Application service coordinating Task CRUD and lifecycle transitions."""
 
-    def __init__(self, repository: TaskRepository) -> None:
+    def __init__(
+        self,
+        repository: TaskRepository,
+        event_bus: TaskEventBus | None = None,
+    ) -> None:
         self.repository = repository
+        self.event_bus = event_bus
+
+    def _emit(self, event_type: str, task: Task) -> None:
+        if self.event_bus is not None:
+            from app.patterns.observer import TaskEvent
+
+            self.event_bus.publish(TaskEvent(event_type=event_type, task=task))
 
     def create_task(
         self,
@@ -37,7 +53,9 @@ class TaskService:
             tags=tags,
             recurrence_days=recurrence_days,
         )
-        return self.repository.create(task)
+        created = self.repository.create(task)
+        self._emit("task_created", created)
+        return created
 
     def get_task(self, task_id: int) -> Task | None:
         return self.repository.get_by_id(task_id)
@@ -81,14 +99,18 @@ class TaskService:
         if task is None:
             raise KeyError(f"Task {task_id} not found")
         task.mark_completed()
-        return self.repository.update(task)
+        updated = self.repository.update(task)
+        self._emit("task_completed", updated)
+        return updated
 
     def reopen_task(self, task_id: int) -> Task:
         task = self.repository.get_by_id(task_id)
         if task is None:
             raise KeyError(f"Task {task_id} not found")
         task.reopen()
-        return self.repository.update(task)
+        updated = self.repository.update(task)
+        self._emit("task_reopened", updated)
+        return updated
 
     def delete_task(self, task_id: int) -> bool:
         return self.repository.delete(task_id)
