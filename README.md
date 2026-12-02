@@ -6,5 +6,12 @@ TaskFlow is a persistent, extensible To-Do List web application and REST API bui
 
 *Initial repository bootstrap — modules and documentation are developed via feature branches and pull requests.*
 
+## Functional Modules
+1. Task Management (`app/modules/tasks`)
+2. Category & Project Organization (`app/modules/categories`)
+3. Smart Filtering & Sorting (`app/modules/filtering`)
+4. Notifications & Reminders (`app/modules/notifications`)
+5. Analytics & Decorated Exports (`app/modules/analytics`)
+
 ## Recurring Tasks & Overdue Automation
 - Completing a recurring task automatically schedules its next due occurrence based on `recurrence_days`.
