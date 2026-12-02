@@ -92,3 +92,14 @@ class TaskService:
 
     def delete_task(self, task_id: int) -> bool:
         return self.repository.delete(task_id)
+
+    def filter_tasks_naive(self, criterion: str, value: str) -> list[Task]:
+        """Naive inline filtering (anti-pattern example for PR review)."""
+        tasks = self.repository.list_all()
+        if criterion == "status":
+            return [t for t in tasks if t.status.value == value]
+        elif criterion == "priority":
+            return [t for t in tasks if t.priority.value == value]
+        elif criterion == "keyword":
+            return [t for t in tasks if value.lower() in t.title.lower()]
+        return tasks
