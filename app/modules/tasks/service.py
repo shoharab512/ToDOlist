@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from app.modules.tasks.models import Priority, Task, utc_now_iso
+from app.modules.tasks.models import Priority, Task, TaskType, utc_now_iso
 from app.modules.tasks.repository import TaskRepository
 from app.patterns.factory import TaskFactoryRegistry
 
@@ -101,6 +102,8 @@ class TaskService:
         task.mark_completed()
         updated = self.repository.update(task)
         self._emit("task_completed", updated)
+        if updated.task_type == TaskType.RECURRING and updated.recurrence_days:
+            self.schedule_next_occurrence(updated)
         return updated
 
     def reopen_task(self, task_id: int) -> Task:
@@ -114,6 +117,22 @@ class TaskService:
 
     def delete_task(self, task_id: int) -> bool:
         return self.repository.delete(task_id)
+
+    def schedule_next_occurrence(self, completed_task: Task) -> Task:
+        """Spawn the next occurrence of a completed recurring task."""
+        days = completed_task.recurrence_days or 7
+        base = date.fromisoformat(completed_task.due_date) if completed_task.due_date else date.today()
+        next_due = (base + timedelta(days=days)).isoformat()
+        return self.create_task(
+            title=completed_task.title,
+            description=completed_task.description,
+            priority=completed_task.priority,
+            task_type=TaskType.RECURRING.value,
+            due_date=next_due,
+            category_id=completed_task.category_id,
+            tags=completed_task.tags,
+            recurrence_days=days,
+        )
 
     def get_status_counts(self) -> dict[str, int]:
         """Return counts grouped by task status for analytics dashboards."""

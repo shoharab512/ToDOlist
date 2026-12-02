@@ -12,3 +12,6 @@ TaskFlow is a persistent, extensible To-Do List web application and REST API bui
 3. Smart Filtering & Sorting (`app/modules/filtering`)
 4. Notifications & Reminders (`app/modules/notifications`)
 5. Analytics & Decorated Exports (`app/modules/analytics`)
+
+## Recurring Tasks & Overdue Automation
+- Completing a recurring task automatically schedules its next due occurrence based on `recurrence_days`.
